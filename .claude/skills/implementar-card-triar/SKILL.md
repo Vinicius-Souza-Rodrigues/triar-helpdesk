@@ -49,23 +49,16 @@ Liberam as etapas seguintes, sem precisar de aprovação do usuário:
 
 Se algo falhar, corrigir e rodar de novo. Se os testes de integração ou E2E não puderem rodar (Docker desligado), o portão não passa: avisar o usuário e esperar, sem seguir para a revisão como se tivesse passado.
 
-### 5. Checklist do card
+### 5. Validar
 
-Chamar `checklist-card-triar`: cada critério de aceitação e cada item da Definição de pronto, com evidência.
+Chamar `validar-card-triar` assim que o portão passar. Ela lê o card de novo, confere a entrega funcionando, roda o checklist e a integridade e dá o veredito. Se reprovar, volta para a skill de desenvolvimento dos itens reprovados, que corrige e roda os testes, e a validação roda de novo, até aprovar. Só para para o usuário nos casos que a `validar-card-triar` lista.
 
-### 6. Integridade do código
+### 6. Resumo em percentuais
 
-Chamar `integridade-codigo-triar`: padrões do `CLAUDE.md`, DDD, modelagem e escopo (nada além do card).
-
-### 7. Correção
-
-Se o checklist ou a integridade acharem problema: corrigir, rodar o portão de novo e repetir só a revisão que falhou, **uma vez**. O que ainda falhar depois disso vai para o resumo como pendente, com o motivo. Não ficar em loop.
-
-### 8. Resumo em percentuais
-
-Entra na mensagem de entrega do `fluxo-card` (etapa 8), logo depois da abertura. Cada linha é uma razão separada; não somar numa nota única:
+Entra na mensagem de entrega, logo depois da abertura. Cada linha é uma razão separada; não somar numa nota única:
 
 ```
+Validação: aprovado na rodada 2 (rodada 1: <motivos em poucas palavras>)
 Critérios de aceitação: 7/7 (100%)
 Definição de pronto: 4/5 (80%), falta: <item e motivo>
 Testes: 42/42 passando (100%), 9 novos
@@ -73,8 +66,19 @@ Integridade: 15/16 verificações (94%), violação: <regra, arquivo:linha>
 Escopo: nada além do card | <o que foi além>
 ```
 
-### 9. Apagar o plano
+### 7. Apagar o plano
 
-Com o portão verde e as revisões feitas, apagar `specs/<NNN>-<slug>.md` (e a pasta `specs/`, se ficar vazia) antes de passar os comandos de commit. O plano é roteiro de trabalho e não entra no git.
+Com o card aprovado, apagar `specs/<NNN>-<slug>.md` (e a pasta `specs/`, se ficar vazia) antes de passar os comandos de commit. O plano é roteiro de trabalho e não entra no git.
 
-Depois disso, o `fluxo-card` segue com o que mudou, os arquivos e os comandos de git.
+### 8. Entregar
+
+A mensagem segue a ordem da etapa 8 do `fluxo-card`, com estes pontos fixos:
+
+- **Primeira linha:** `Card #<N>: <título> (<link da issue>)`, para o usuário acompanhar o dashboard, e a coluna para onde o card vai no board.
+- **Resumo em percentuais** da etapa 6.
+- **Comandos, na ordem em que o usuário roda**, cada um pronto para copiar (formato da `padrao-git`):
+  1. `git add` e `git commit` (um ou mais commits) e `git push -u origin <branch>`;
+  2. título e corpo do PR, que também é o comentário que fecha o card;
+  3. depois do merge: `git switch main` e `git pull`;
+  4. a branch do próximo card: `git switch -c <tipo>/<slug>`, com o número e o título dele (`Próximo card: #<N> <título>`).
+- **Próximo card:** o de maior prioridade no board, pela regra da etapa 1 do `fluxo-card` (no Triar, a ordem do roadmap em `docs/visao-geral.md`). O nome da branch segue a `padrao-git`.

@@ -1,6 +1,6 @@
 ---
 name: checklist-card-triar
-description: Confere, item por item e com evidência, se tudo o que o card do Triar pede foi entregue: cada critério de aceitação, cada regra de negócio e cada item da Definição de pronto, e se o plano em specs/ bate com o código. Item sem evidência conta como não feito. Use depois do portão de build e testes da implementar-card-triar, ou quando o usuário perguntar se o card está completo, se faltou algo ou pedir o checklist do card.
+description: Confere, item por item e com evidência, se tudo o que o card do Triar pede foi entregue: cada critério de aceitação, cada regra de negócio e cada item da Definição de pronto, e se o plano em specs/ bate com o código. Item sem evidência conta como não feito. Chamada pela validar-card-triar depois do portão de build e testes, ou use quando o usuário perguntar se o card está completo, se faltou algo ou pedir o checklist do card.
 ---
 
 # Checklist do card

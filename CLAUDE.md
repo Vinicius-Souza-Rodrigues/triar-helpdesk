@@ -12,10 +12,10 @@ Cada card segue a skill global `fluxo-card`, e a etapa de implementação chama 
 2. `backend-triar`, `frontend-triar` e `infra-triar`: implementação, conforme as partes que o card toca.
 3. `testes-xunit-triar` e `testes-front-triar`: testes.
 4. Portão automático: build sem warning e todos os testes verdes.
-5. `checklist-card-triar`: cada critério e item da Definição de pronto, com evidência.
-6. `integridade-codigo-triar`: padrões, DDD, modelagem e escopo.
-7. Resumo com os percentuais.
-8. Apagar o plano em `specs/` antes de passar os comandos de commit.
+5. `validar-card-triar`: lê o card de novo, confere a entrega funcionando, roda `checklist-card-triar` e `integridade-codigo-triar` e aprova ou reprova. Reprovado volta para a skill de desenvolvimento, que corrige e roda os testes, e a validação roda de novo, até aprovar.
+6. Resumo com os percentuais.
+7. Apagar o plano em `specs/`.
+8. Entrega com o card (número, título e link), os comandos de add, commit, push, o texto do PR, a volta para a `main` com pull e a branch do próximo card.
 
 ## Regras gerais
 

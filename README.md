@@ -96,10 +96,9 @@ O projeto é desenvolvido com apoio de IA (Claude Code), com o fluxo a seguir:
 2. Antes do código, a IA escreve um plano do card (Spec-Driven Development), que serve de roteiro até a entrega. Quando o card deixa uma decisão em aberto, ela me pergunta antes de seguir.
 3. A IA implementa a partir do plano, com uma skill para cada parte (backend, front-end e infraestrutura), seguindo as convenções do `CLAUDE.md`.
 4. Os testes vêm em seguida: xUnit no backend (unitários e de integração) e, no front, testes unitários e E2E com Playwright. Só com build e testes verdes o card segue.
-5. Uma checklist confere cada critério e item da Definição de pronto do card, com evidência (o teste ou a linha de código que comprova).
-6. Uma revisão de integridade confere os padrões do projeto, o DDD, a modelagem e se nada além do card foi entregue.
-7. A entrega traz um resumo em percentuais (critérios, Definição de pronto, testes e integridade). Eu reviso e só aceito o que entendo e concordo. As decisões de arquitetura ficam em `docs/adr/`.
-8. Cada card vira uma branch e um pull request, com testes passando no CI.
+5. Uma skill de validação lê o card de novo e confere a entrega funcionando (API no ar, endpoints com os valores dos critérios, telas), junto com uma checklist com evidência e uma revisão de integridade (padrões, DDD, modelagem e nada além do card). Se algo não bate, a entrega é reprovada e volta para o desenvolvimento, até ser aprovada.
+6. A entrega traz um resumo em percentuais (critérios, Definição de pronto, testes e integridade). Eu reviso e só aceito o que entendo e concordo. As decisões de arquitetura ficam em `docs/adr/`.
+7. Cada card vira uma branch e um pull request, com testes passando no CI.
 
 As skills que guiam cada etapa estão em [.claude/skills/](.claude/skills/).
 

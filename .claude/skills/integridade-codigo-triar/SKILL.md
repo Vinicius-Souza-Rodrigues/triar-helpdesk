@@ -1,6 +1,6 @@
 ---
 name: integridade-codigo-triar
-description: Revisa a integridade do código entregue num card do Triar contra as convenções do CLAUDE.md: padrões de escrita, camadas e DDD, modelagem, segurança de acesso entre empresas e escopo (nada além do card). Usa verificações por busca no código sempre que possível e compara o diff com o card. Use depois do checklist-card-triar, ou quando o usuário pedir revisão de padrão, de DDD, de modelagem, "integridade do código" ou se algo foi entregue além do card.
+description: Revisa a integridade do código entregue num card do Triar contra as convenções do CLAUDE.md: padrões de escrita, camadas e DDD, modelagem, segurança de acesso entre empresas e escopo (nada além do card). Usa verificações por busca no código sempre que possível e compara o diff com o card. Chamada pela validar-card-triar depois do checklist-card-triar, ou use quando o usuário pedir revisão de padrão, de DDD, de modelagem, "integridade do código" ou se algo foi entregue além do card.
 ---
 
 # Integridade do código
