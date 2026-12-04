@@ -1,6 +1,6 @@
 ---
 name: backend-triar
-description: Implementa a parte de backend de um card do Triar (API .NET 10 em camadas com ErrorOr, EF Core + PostgreSQL e Keycloak), seguindo o plano aprovado em specs/ e as convenções do CLAUDE.md. Cobre domínio, serviços de aplicação, repositórios, mapeamento, migrations, views e functions, controllers, exemplos no .http e documentação no Scalar. Use quando implementar-card-triar chegar na implementação de backend, ou quando o usuário pedir para criar ou alterar entidade, serviço, endpoint, migration ou regra de negócio no Triar.
+description: Implementa a parte de backend de um card do Triar (API .NET 10 em camadas com ErrorOr, EF Core + PostgreSQL e Keycloak), seguindo o plano em specs/ e as convenções do CLAUDE.md. Cobre domínio, serviços de aplicação, repositórios, mapeamento, migrations, views e functions, controllers, exemplos no .http e documentação no Scalar. Use quando implementar-card-triar chegar na implementação de backend, ou quando o usuário pedir para criar ou alterar entidade, serviço, endpoint, migration ou regra de negócio no Triar.
 ---
 
 # Backend do Triar

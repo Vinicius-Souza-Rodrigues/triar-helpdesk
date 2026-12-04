@@ -8,13 +8,14 @@ Este arquivo é a **fonte única das convenções**. As skills de implementaçã
 
 Cada card segue a skill global `fluxo-card`, e a etapa de implementação chama `implementar-card-triar`, que orquestra:
 
-1. `planejar-card-triar`: plano em `specs/`, **parar para o usuário aprovar**.
+1. `planejar-card-triar`: plano em `specs/` (roteiro, fora do git) e segue direto. **Só parar para o usuário quando houver dúvida** que o card, este arquivo e os ADRs não respondem.
 2. `backend-triar`, `frontend-triar` e `infra-triar`: implementação, conforme as partes que o card toca.
 3. `testes-xunit-triar` e `testes-front-triar`: testes.
 4. Portão automático: build sem warning e todos os testes verdes.
 5. `checklist-card-triar`: cada critério e item da Definição de pronto, com evidência.
 6. `integridade-codigo-triar`: padrões, DDD, modelagem e escopo.
 7. Resumo com os percentuais.
+8. Apagar o plano em `specs/` antes de passar os comandos de commit.
 
 ## Regras gerais
 
@@ -44,7 +45,9 @@ Estrutura: `backend/src/Triar.Api`, `Triar.Application`, `Triar.Domain`, `Triar.
 
 **API**
 - Rotas `api/<recurso>` em português.
-- Envelope: `{ codigo, mensagem, dados }` no sucesso e `{ codigo, mensagem, erros }` no erro, montado no `ApiController`.
+- Envelope: `{ codigo, mensagem, dados }` no sucesso e `{ codigo, mensagem, erros }` no erro, montado no `ApiController.Responder`. O código HTTP sai do tipo do primeiro erro, e `erros` traz todos.
+- Cada item de `erros` é `{ codigo, mensagem, campo }`. O `campo` vem do metadata `"campo"` do `Error` (`Error.Validation(codigo, descricao, new Dictionary<string, object> { ["campo"] = "titulo" })`), com o nome do campo do corpo JSON. Erro sem campo sai com `campo: null`.
+- Falha inesperada: o `TratadorDeExcecoes` responde 500 com o mesmo envelope (`erros: [{ codigo: "Geral.Inesperado", mensagem, campo: null }]`), sem stack trace.
 - Sem DTO de resposta: objetos anônimos montados no controller.
 - DTOs de entrada: `sealed record` em `Application.Dtos`, com os nomes do corpo JSON do card.
 - Todo endpoint tem exemplo no arquivo `.http` da API e aparece no Scalar com os códigos de resposta.

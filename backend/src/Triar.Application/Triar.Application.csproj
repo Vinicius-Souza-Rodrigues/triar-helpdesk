@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Triar.Domain\Triar.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

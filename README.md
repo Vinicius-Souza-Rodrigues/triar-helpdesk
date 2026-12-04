@@ -63,18 +63,37 @@ triar-helpdesk/
 ├── backend/            # solução .NET
 ├── frontend/           # app Angular
 ├── docs/adr/           # decisões de arquitetura
-├── specs/              # especificações de cada funcionalidade
 ├── .claude/skills/     # skills usadas no desenvolvimento com IA
 ├── docker-compose.yml
 └── CLAUDE.md
 ```
+
+## Como rodar
+
+Pré-requisito: [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```
+cd backend
+dotnet run --project src/Triar.Api
+```
+
+A API sobe em `http://localhost:5280`. O `GET /health` responde `Healthy`, e a documentação da API (Scalar) fica em `http://localhost:5280/scalar/v1`, só no ambiente de desenvolvimento. Os exemplos de requisição estão em [Triar.Api.http](backend/src/Triar.Api/Triar.Api.http).
+
+Para rodar os testes:
+
+```
+cd backend
+dotnet test
+```
+
+O banco, o Keycloak e o `docker-compose` entram nos próximos cards do roadmap.
 
 ## Como o projeto é desenvolvido
 
 O projeto é desenvolvido com apoio de IA (Claude Code), com o fluxo a seguir:
 
 1. Cada funcionalidade vira um card no board do GitHub Projects, com regras e critérios de aceitação.
-2. Antes do código, a IA escreve um plano na pasta `specs/` (Spec-Driven Development), e eu aprovo antes de qualquer implementação.
+2. Antes do código, a IA escreve um plano do card (Spec-Driven Development), que serve de roteiro até a entrega. Quando o card deixa uma decisão em aberto, ela me pergunta antes de seguir.
 3. A IA implementa a partir do plano, com uma skill para cada parte (backend, front-end e infraestrutura), seguindo as convenções do `CLAUDE.md`.
 4. Os testes vêm em seguida: xUnit no backend (unitários e de integração) e, no front, testes unitários e E2E com Playwright. Só com build e testes verdes o card segue.
 5. Uma checklist confere cada critério e item da Definição de pronto do card, com evidência (o teste ou a linha de código que comprova).

@@ -1,0 +1,4 @@
+@Triar.Api_HostAddress = http://localhost:5280
+
+### Health check, sem token: 200 com "Healthy"
+GET {{Triar.Api_HostAddress}}/health

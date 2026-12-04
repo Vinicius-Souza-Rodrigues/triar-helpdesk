@@ -1,6 +1,6 @@
 ---
 name: frontend-triar
-description: Implementa a parte de front-end de um card do Triar (Angular 22 com standalone components, signals, Tailwind 4, Angular CDK e keycloak-angular), seguindo o plano aprovado em specs/ e as convenções do CLAUDE.md. Cobre telas, componentes, serviços de acesso à API, rotas e guards por papel. Use quando implementar-card-triar chegar na implementação de front, ou quando o usuário pedir para criar ou alterar tela, componente, rota ou serviço Angular no Triar.
+description: Implementa a parte de front-end de um card do Triar (Angular 22 com standalone components, signals, Tailwind 4, Angular CDK e keycloak-angular), seguindo o plano em specs/ e as convenções do CLAUDE.md. Cobre telas, componentes, serviços de acesso à API, rotas e guards por papel. Use quando implementar-card-triar chegar na implementação de front, ou quando o usuário pedir para criar ou alterar tela, componente, rota ou serviço Angular no Triar.
 ---
 
 # Front-end do Triar
