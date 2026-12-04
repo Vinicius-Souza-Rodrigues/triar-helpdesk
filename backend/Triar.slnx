@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Triar.Api/Triar.Api.csproj" />
+    <Project Path="src/Triar.Application/Triar.Application.csproj" />
+    <Project Path="src/Triar.Domain/Triar.Domain.csproj" />
+    <Project Path="src/Triar.Infrastructure/Triar.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Triar.IntegrationTests/Triar.IntegrationTests.csproj" />
+    <Project Path="tests/Triar.Tests/Triar.Tests.csproj" />
+  </Folder>
+</Solution>

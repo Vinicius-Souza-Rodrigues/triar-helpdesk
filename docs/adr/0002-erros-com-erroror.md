@@ -21,7 +21,9 @@ Erros de negócio (transição de status inválida, chamado de outra empresa, ca
 | Conflict | 409 |
 | Failure / Unexpected | 500 |
 
-- Exceções ficam para falhas inesperadas (banco fora, bug), tratadas por um middleware global.
+- O código HTTP sai do tipo do primeiro erro, e `erros` traz todos os erros devolvidos.
+- Cada item de `erros` é `{ codigo, mensagem, campo }`. O `campo` vem do metadata `"campo"` do erro do ErrorOr e diz qual campo do corpo da requisição está inválido, para o front mostrar a mensagem ao lado do campo. Erro que não é de um campo sai com `campo: null`.
+- Exceções ficam para falhas inesperadas (banco fora, bug), tratadas por um middleware global que responde 500 no mesmo envelope (`erros: [{ codigo: "Geral.Inesperado", mensagem, campo: null }]`), sem stack trace.
 
 ## Consequências
 
