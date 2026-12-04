@@ -306,7 +306,7 @@ Criados por migration (`migrationBuilder.Sql`) para ficarem versionados com o re
 - **Testes de integração**: a API de verdade contra um PostgreSQL em container (Testcontainers), com o banco limpo entre testes (Respawn) e um gerador de tokens de teste no lugar do Keycloak.
 - **Testes E2E**: Playwright contra o `docker-compose`, com os usuários de demonstração; cada tela ganha pelo menos um.
 - **CI** no GitHub Actions a cada PR: build e testes do backend; lint, testes e build do front; E2E.
-- **Specs**: cada card ganha um plano em `specs/` antes do código, aprovado antes da implementação.
+- **Specs**: cada card ganha um plano antes do código, que serve de roteiro até a entrega e é apagado quando o card fica pronto.
 - **Fluxo de cada card**: plano, implementação, testes, checklist com evidência e revisão de integridade, descrito no [CLAUDE.md](../CLAUDE.md) e nas skills em `.claude/skills/`.
 - **ADRs**: cada decisão de arquitetura fica em `docs/adr/`.
 

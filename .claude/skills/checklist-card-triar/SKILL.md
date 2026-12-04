@@ -14,8 +14,7 @@ Quem conferiu foi quem escreveu o código, então a regra é: **sem evidência, 
 | Critério de aceitação | Nome do teste que passou e o arquivo dele, com os mesmos valores do critério |
 | Regra de negócio | `arquivo:linha` onde a regra está, no domínio, e o teste que a cobre |
 | Definição de pronto | O que o item pede, conferido: saída do comando (build, testes, CI), trecho do `.http`, rota no OpenAPI, E2E que passou, linha do README |
-| Plano | Cada linha da tabela de arquivos e de testes do `specs/<NNN>-<slug>.md` existe no código |
-| "Plano aprovado em `specs/`" | A linha `Status: aprovado em <data>` no arquivo do plano |
+| Plano | Cada linha da tabela de arquivos e de testes do `specs/<NNN>-<slug>.md` existe no código (conferido antes de o plano ser apagado) |
 
 ## Passo a passo
 

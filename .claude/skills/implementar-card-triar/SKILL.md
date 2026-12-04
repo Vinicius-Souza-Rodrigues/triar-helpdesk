@@ -1,6 +1,6 @@
 ---
 name: implementar-card-triar
-description: Orquestra a implementação de um card (issue) do Triar, do plano ao resumo em percentuais. Chama, em ordem, planejar-card-triar (e para para aprovação), as skills de cada parte (backend-triar, frontend-triar, infra-triar), testes-xunit-triar, testes-front-triar, o portão de build e testes, checklist-card-triar e integridade-codigo-triar. Use sempre que for implementar, codar, fazer ou continuar um card do Triar ou quando o fluxo-card chegar na etapa de implementação. A entrada do card (escolher, perguntas de design, branch) continua com o fluxo-card.
+description: Orquestra a implementação de um card (issue) do Triar, do plano ao resumo em percentuais. Chama, em ordem, planejar-card-triar (que só para em dúvida), as skills de cada parte (backend-triar, frontend-triar, infra-triar), testes-xunit-triar, testes-front-triar, o portão de build e testes, checklist-card-triar e integridade-codigo-triar. Use sempre que for implementar, codar, fazer ou continuar um card do Triar ou quando o fluxo-card chegar na etapa de implementação. A entrada do card (escolher, perguntas de design, branch) continua com o fluxo-card.
 ---
 
 # Implementar card do Triar
@@ -20,11 +20,11 @@ Cada etapa só começa quando a anterior terminou. Ao entrar numa etapa, dizer e
 
 ### 1. Planejar
 
-Chamar `planejar-card-triar`. Ele escreve `specs/<NNN>-<slug>.md` e **para para o usuário aprovar**. Não escrever código antes da aprovação. Se o usuário pedir mudança, ajustar o plano e pedir aprovação de novo.
+Chamar `planejar-card-triar`. Ele escreve `specs/<NNN>-<slug>.md` e segue direto, sem pedir aprovação. Só para para o usuário quando há dúvida que muda comportamento e que o card, o `CLAUDE.md` e os ADRs não respondem.
 
 ### 2. Implementar
 
-Com o plano aprovado, chamar a skill de cada parte que o plano marcou, nesta ordem:
+Com o plano escrito, chamar a skill de cada parte que o plano marcou, nesta ordem:
 
 | Parte | Skill | Quando |
 |---|---|---|
@@ -73,4 +73,8 @@ Integridade: 15/16 verificações (94%), violação: <regra, arquivo:linha>
 Escopo: nada além do card | <o que foi além>
 ```
 
-Depois do resumo, o `fluxo-card` segue com o que mudou, os arquivos e os comandos de git.
+### 9. Apagar o plano
+
+Com o portão verde e as revisões feitas, apagar `specs/<NNN>-<slug>.md` (e a pasta `specs/`, se ficar vazia) antes de passar os comandos de commit. O plano é roteiro de trabalho e não entra no git.
+
+Depois disso, o `fluxo-card` segue com o que mudou, os arquivos e os comandos de git.
